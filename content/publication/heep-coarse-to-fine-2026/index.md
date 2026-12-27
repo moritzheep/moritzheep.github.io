@@ -19,7 +19,7 @@ links:
   - name: Supplementary
     url: 'supp.pdf'
 
-url_pdf: 'main.pdf'
+url_pdf: 'paper.pdf'
 url_preprint: 'http://arxiv.org/abs/2612.30313'
 # url_code: 'https://github.com/moritzheep/anisotropic-screen-meshing'
 # url_dataset: ''
