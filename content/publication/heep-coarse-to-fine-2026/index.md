@@ -19,15 +19,15 @@ links:
   - name: Supplementary
     url: 'supp.pdf'
 
-# url_pdf: 'https://www.ais.uni-bonn.de/papers/CVPR_2025_Heep_with_Supplementary.pdf'
+url_pdf: 'main.pdf'
 url_preprint: 'http://arxiv.org/abs/2612.30313'
 # url_code: 'https://github.com/moritzheep/anisotropic-screen-meshing'
 # url_dataset: ''
-# url_poster: 'poster.pdf'
+url_poster: 'poster.pdf'
 # url_project: ''
 # url_slides: ''
 # url_source: ''
-# url_video: 'https://www.youtube.com/watch?v=6m2SKqb1M5M'
+url_video: 'https://www.youtube.com/watch?v=ShcYQMU1riY'
 
 image:
   caption: ''
