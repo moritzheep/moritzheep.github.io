@@ -41,7 +41,10 @@ tags:
 ---
 # Coming soon
 
-``
+
+## Citation
+
+```
 @InProceedings{Heep_2027_WACV,
     author    = {Heep, Moritz and Bernard, Florian},
     title     = {Fast Normal Integration for Photometric Stereo Using Coarse-to-Fine Meshing},
@@ -50,4 +53,4 @@ tags:
     year      = {2027},
     pages     = {309-317}
 }
-``
+```
