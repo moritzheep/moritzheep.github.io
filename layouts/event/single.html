@@ -1,0 +1,20 @@
+{{ define "main" }}
+  <article class="mh-article">
+    <header>
+      <h1 class="mh-page-title">{{ .Title }}</h1>
+      <p class="mh-venue">
+        {{ partial "event-date.html" . }}
+        {{ with .Params.location }}<br>{{ . }}{{ end }}
+        {{ with .Params.event }}
+          {{ if ne . $.Title }}<br>{{ with $.Params.eventURL }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $.Params.event }}</a>{{ else }}{{ . }}{{ end }}{{ end }}
+        {{ end }}
+      </p>
+    </header>
+    {{ with .Resources.GetMatch "featured.*" }}
+      {{ $img := . }}{{ if gt .Width 1200 }}{{ $img = .Resize "1200x webp" }}{{ end }}
+      <img class="mh-hero-image" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
+    {{ end }}
+    <div class="article-content prose dark:prose-invert max-w-full">{{ .Content }}</div>
+    {{ partial "page-links.html" . }}
+  </article>
+{{ end }}

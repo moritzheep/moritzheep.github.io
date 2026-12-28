@@ -1,0 +1,25 @@
+locale = "en"
+label = "English"
+weight = 1
+title = "Moritz Heep"
+
+[params]
+  displayName = "EN"
+  isoCode = "en"
+  rtl = false
+  dateFormat = "2 January 2006"
+  description = "Researcher at the University of Bonn"
+  copyright = "© { year } Moritz Heep · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)"
+
+[params.author]
+  name = "Moritz Heep"
+  image = "img/avatar.jpg"
+  headline = "Postdoctoral Researcher<br>[Learning and Optimisation for Visual Computing (LOVC)](https://lovc.cs.uni-bonn.de/)"
+  links = [
+    { email = "mailto:moritzheep@gmx.de" },
+    { github = "https://github.com/moritzheep" },
+    { linkedin = "https://www.linkedin.com/in/moritzheep" },
+    { orcid = "https://orcid.org/0009-0009-3760-8371" },
+    { google-scholar = "https://scholar.google.de/citations?user=yCHKHtwAAAAJ" },
+    { CV = "/cv/" },
+  ]

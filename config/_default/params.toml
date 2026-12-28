@@ -1,0 +1,34 @@
+# Only settings that differ from the theme are listed here.
+# All options: themes/blowfish/config/_default/params.toml
+
+colorScheme = "emerald" # assets/css/schemes/emerald.css
+defaultAppearance = "light"
+autoSwitchAppearance = true
+enableSearch = false
+enableCodeCopy = true
+
+[header]
+  layout = "fixed"
+
+[homepage]
+  layout = "custom" # layouts/partials/home/custom.html
+  homepageImage = "img/background.svg"
+  newsItems = 4
+
+[article]
+  showAuthor = false
+  showReadingTime = false
+  showWordCount = false
+  showPagination = false
+  showHeadingAnchors = true
+
+[list]
+  cardView = true
+  groupByYear = false
+  showSummary = true
+
+[term]
+  cardView = true
+
+[verification]
+  google = "08oNtFEz7o3PWeWLQ3cPX2Wkg2Q5I1M_BVa-eG_En58"

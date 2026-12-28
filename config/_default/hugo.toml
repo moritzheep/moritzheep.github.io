@@ -1,0 +1,29 @@
+theme = "blowfish"
+baseURL = "https://moritzheep.github.io/"
+defaultContentLanguage = "en"
+
+enableRobotsTXT = true
+enableEmoji = true
+summaryLength = 0
+
+# Pages are published from their `publishDate`, so a paper can carry the
+# (future) date of its conference and still be listed.
+buildDrafts = false
+buildFuture = false
+
+[pagination]
+  pagerSize = 100
+
+[imaging]
+  anchor = "Center"
+
+  [imaging.jpeg]
+    quality = 85
+  [imaging.webp]
+    quality = 85
+
+[taxonomies]
+  tag = "tags"
+
+[outputs]
+  home = ["HTML", "RSS"]

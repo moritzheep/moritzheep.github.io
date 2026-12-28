@@ -1,0 +1,11 @@
+{{- /* Pages with `externalUrl` forward visitors there */ -}}
+{{- if .IsPage }}{{ with .Params.externalUrl }}<meta http-equiv="refresh" content="0; url={{ . }}">{{ end }}{{ end -}}
+{{- $mesh := .HasShortcode "mesh-comparison" -}}
+{{- if or $mesh (.HasShortcode "image-comparison") -}}
+  {{- with resources.Get "js/comparison.js" | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end -}}
+{{- end -}}
+{{- if $mesh }}
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+{{- end -}}

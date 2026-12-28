@@ -1,0 +1,135 @@
+/* Site styles on top of Blowfish. All own classes start with "mh-". */
+html { overflow-x: clip; }
+
+:root {
+  --mh-text: rgb(var(--color-neutral-700));
+  --mh-muted: rgb(var(--color-neutral-500));
+  --mh-line: rgb(var(--color-neutral-200));
+  --mh-soft: rgb(var(--color-neutral-100));
+  --mh-accent: rgb(var(--color-primary-700));
+}
+.dark {
+  --mh-text: rgb(var(--color-neutral-300));
+  --mh-muted: rgb(var(--color-neutral-400));
+  --mh-line: rgb(var(--color-neutral-600));
+  --mh-soft: rgb(var(--color-neutral-700));
+  --mh-accent: rgb(var(--color-primary-400));
+}
+
+/* Homepage sections */
+.mh-section { margin-top: 4.5rem; scroll-margin-top: 6rem; }
+.mh-section > h2 { font-size: 1.75rem; line-height: 1.2; font-weight: 800; margin-bottom: 1.5rem; }
+.mh-section address { font-style: normal; font-size: 1rem; color: var(--mh-muted); }
+#contact { margin-top: 3.5rem; }
+#contact h2 { font-size: 1.15rem; margin-bottom: .4rem; }
+.mh-more { margin-top: 1.25rem; font-size: 1rem; }
+.mh-more a, .mh-authors a:hover { color: var(--mh-accent); }
+.mh-more a:hover, .mh-authors a:hover { text-decoration: underline; }
+.mh-cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+
+/* News list */
+.mh-news li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--mh-line); }
+.mh-news time { color: var(--mh-muted); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.mh-news a { font-weight: 600; }
+.mh-news a:hover, .mh-pub h3 a:hover { color: rgb(var(--color-primary-600)); text-decoration: underline; text-underline-offset: .2em; }
+.dark :is(.mh-news a:hover, .mh-pub h3 a:hover) { color: var(--mh-accent); }
+.mh-news p { font-size: 1rem; line-height: 1.5; color: var(--mh-muted); }
+
+/* Publications */
+.mh-page-title { margin-top: 1.5rem; font-size: 2.25rem; line-height: 1.2; font-weight: 800; }
+.mh-year { margin: 2.5rem 0 1rem; font-size: 1.4rem; font-weight: 700; color: var(--mh-muted); }
+.mh-pub { padding: 1.25rem 0; border-top: 1px solid var(--mh-line); }
+.mh-pub h3 { font-size: 1.125rem; line-height: 1.4; font-weight: 700; }
+.mh-authors, .mh-venue { font-size: 1rem; line-height: 1.6; color: var(--mh-text); }
+.mh-venue { color: var(--mh-muted); }
+.mh-ext { font-size: .8em; color: var(--mh-muted); }
+.mh-pub-thumb { display: none; }
+@media (min-width: 640px) {
+  .mh-pub { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; }
+  .mh-pub-thumb { display: block; aspect-ratio: 3 / 2; border-radius: .5rem; overflow: hidden; background: var(--mh-soft); }
+  .mh-pub-thumb img { width: 100%; height: 100%; object-fit: cover; }
+}
+.mh-thumb-empty { display: flex; height: 100%; align-items: center; justify-content: center; padding: .5rem; text-align: center; font-size: .95rem; font-weight: 600; color: var(--mh-muted); }
+.mh-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.mh-links a { display: inline-flex; align-items: center; gap: .35rem; padding: .1rem .6rem; border: 1px solid var(--mh-line); border-radius: .375rem; font-size: .875rem; color: var(--mh-text); }
+.mh-links a:hover { color: var(--mh-accent); border-color: currentColor; }
+
+/* Article pages */
+.mh-article > header { margin-bottom: 2rem; }
+.mh-article .mh-authors { margin-top: .75rem; }
+.mh-hero-image { border-radius: .5rem; margin-bottom: 2rem; }
+.mh-article .highlight pre { white-space: pre-wrap; }
+.mh-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.5rem; }
+
+/* Comparison sliders */
+.mh-compare { max-width: 700px; margin: 2rem auto; }
+.mh-compare-frame { --pos: 50%; position: relative; overflow: hidden; border-radius: .6rem; background: #f0f0f0; }
+.mh-compare-a, .mh-compare-b { position: absolute; inset: 0; }
+.mh-compare-a { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.mh-compare-b { clip-path: inset(0 0 0 var(--pos)); }
+.mh-compare img, .mh-compare model-viewer { width: 100%; height: 100%; margin: 0; object-fit: cover; }
+.mh-compare-label { position: absolute; top: .6rem; left: .6rem; padding: .1rem .5rem; border-radius: .25rem; font-size: .9rem; font-weight: 700; color: #000; background: rgb(255 255 255 / .75); }
+.mh-compare-label + .mh-compare-label { left: auto; right: .6rem; }
+.mh-compare input { position: absolute; z-index: 2; top: calc(50% - 20px); left: 0; width: 100%; height: 40px; margin: 0; opacity: 0; cursor: ew-resize; }
+.mh-compare-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 3px rgb(0 0 0 / .4); pointer-events: none; }
+.mh-compare-handle::after { content: "↔"; position: absolute; top: calc(50% - 16px); left: -14.5px; width: 32px; height: 32px; border-radius: 50%; line-height: 32px; text-align: center; font-size: 1rem; color: #333; background: #fff; box-shadow: 0 0 3px rgb(0 0 0 / .4); }
+.mh-compare input:focus-visible + .mh-compare-handle::after { outline: 3px solid rgb(var(--color-primary-500)); }
+.mh-compare figcaption { margin-top: .6rem; font-size: .9rem; line-height: 1.5; color: var(--mh-muted); }
+
+/* Logos are PNGs and shown whole; photos are JPEGs and may be cropped */
+.thumbnail_card:has(img[src$=".png"]) { background: #fff; }
+.thumbnail_card img[src$=".png"] { object-fit: contain; padding: .75rem; }
+
+/* The theme leaves a large gap below its fixed header */
+.mh-article, main > .mh-page-title { margin-top: -1.5rem; }
+
+.mh-article .article-content > div { margin-bottom: 1.5rem; }
+
+/* Homepage backdrop (stock "background" layout): the second div after the image
+   is Blowfish's flat veil, 60 % opaque by default. Lower shows more of the mesh. */
+#background-image + div + div { opacity: .4; }
+.dark #background-image + div + div { opacity: .42; }
+article:has(#background-image) section.prose { color: rgb(var(--color-neutral-800)); }
+.dark article:has(#background-image) :is(h1, h2, section.prose) { color: #fff; }
+article:has(#background-image) h2 a { color: inherit; font-weight: inherit; text-decoration: none; }
+article:has(#background-image) h2 a:hover { text-decoration: underline; }
+/* News starts on the mesh, so its grey text is stronger than elsewhere */
+article:has(#background-image) + section { --mh-muted: rgb(var(--color-neutral-600)); }
+.dark article:has(#background-image) + section { --mh-muted: rgb(var(--color-neutral-300)); }
+
+/* Wide screens: photo, name, title and icons beside the bio. Only rearranges
+   the stock markup; narrower screens keep Blowfish's centred column. */
+@media (min-width: 1024px) {
+  article:has(#background-image) .z-10 {
+    display: grid;
+    grid-template: auto auto auto auto 1fr / 18rem 1fr;
+    column-gap: 3rem;
+    justify-items: center;
+  }
+  article:has(#background-image) .z-10 > :not(section) { grid-column: 1; }
+  article:has(#background-image) .z-10 > section { grid-area: 1 / 2 / -1 / 3; max-width: none; text-align: left; }
+  article:has(#background-image) .z-10 > section > :first-child { margin-top: 0; }
+  /* The bio sits on a brighter part of the mesh here */
+  .dark #background-image + div + div { opacity: .52; }
+}
+
+/* Dark mode: fade behind the menu, where the mesh is brightest */
+.dark div:has(> #background-image)::after { content: ""; position: absolute; inset: 0 0 auto; height: 9rem; background: linear-gradient(rgba(var(--color-neutral-800), .6), rgba(var(--color-neutral-800), .4) 45%, transparent); }
+
+/* Let the backdrop scroll away with the page (stock: fixed to the window), so
+   the lists below stay readable. 148px is the height of the theme's header spacer. */
+article div.relative:has(#background-image) { position: static; }
+/* Empty stock element that would otherwise stretch over the page and block its links */
+article div.relative:has(#background-image) > div.absolute:empty { display: none; }
+div:has(> #background-image) { position: absolute; top: -148px; left: calc(50% - 50vw); right: auto; width: 100vw; }
+
+/* CV page: more compact version of Blowfish's timeline */
+ol.border-s-2 .shadow-2xl { padding: .9rem 1.25rem; margin-bottom: 1rem; box-shadow: none; border: 1px solid rgba(var(--color-neutral-400), .35); }
+ol.border-s-2 .shadow-2xl > .flex { gap: .75rem; align-items: baseline; }
+ol.border-s-2 h2 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
+ol.border-s-2 h3 { margin: 0; flex-shrink: 0; white-space: nowrap; }
+ol.border-s-2 h4 { margin: 0; font-weight: 500; }
+ol.border-s-2 .shadow-2xl > div:last-child { margin: 0; }
+ol.border-s-2 .shadow-2xl > div:last-child :is(p, ul) { margin: .4rem 0 0; }
+ol.border-s-2 .shadow-2xl li { margin: .15rem 0; }
+ol.border-s-2 > li > .flex > :first-child { margin-top: .75rem; }

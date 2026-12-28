@@ -1,0 +1,24 @@
+{{ define "main" }}
+  <article class="mh-article">
+    <header>
+      <h1 class="mh-page-title">{{ .Title }}</h1>
+      <p class="mh-authors">{{ partial "authors.html" . }}</p>
+      <p class="mh-venue"><em>{{ .Params.venue }}</em>, {{ .Date.Format "January 2006" }}</p>
+      {{ partial "page-links.html" . }}
+    </header>
+    <div class="article-content prose dark:prose-invert max-w-full">
+      {{ with .Params.abstract }}
+        <h2 id="abstract">Abstract</h2>
+        <p>{{ . }}</p>
+      {{ end }}
+      {{ .Content }}
+      {{ with .Resources.Get "cite.bib" }}
+        <h2 id="citation">Citation</h2>
+        {{ transform.Highlight (strings.TrimSpace .Content) "bibtex" }}
+      {{ end }}
+    </div>
+    {{ with .GetTerms "tags" }}
+      <p class="mh-tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ partial "badge.html" .LinkTitle }}</a>{{ end }}</p>
+    {{ end }}
+  </article>
+{{ end }}

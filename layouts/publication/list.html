@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <h1 class="mh-page-title">{{ .Title }}</h1>
+  {{ .Content }}
+  {{ range .RegularPages.ByDate.Reverse.GroupByDate "2006" }}
+    <h2 class="mh-year">{{ .Key }}</h2>
+    <ul class="mh-pubs">
+      {{ range .Pages }}{{ partial "publication-item.html" . }}{{ end }}
+    </ul>
+  {{ end }}
+{{ end }}

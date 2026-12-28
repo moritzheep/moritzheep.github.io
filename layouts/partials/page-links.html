@@ -1,0 +1,17 @@
+{{- /* Link buttons from `links`. Relative URLs refer to files next to the page. */ -}}
+{{- $page := . -}}
+{{- with .Params.links -}}
+  <div class="mh-links not-prose">
+    {{- range . -}}
+      {{- $url := .url -}}
+      {{- if not (urls.Parse $url).IsAbs -}}
+        {{- with $page.Resources.Get $url -}}
+          {{- $url = .RelPermalink -}}
+        {{- else -}}
+          {{- errorf "%s: linked file %q does not exist" $page.File.Path $url -}}
+        {{- end -}}
+      {{- end -}}
+      <a href="{{ $url }}" target="_blank" rel="noopener">{{ partial "icon.html" .icon }}{{ .name }}</a>
+    {{- end -}}
+  </div>
+{{- end -}}

@@ -1,0 +1,12 @@
+{{- /* One publication. With `externalUrl` set, the title and image link there. */ -}}
+{{- $ext := .Params.externalUrl -}}
+{{- $url := $ext | default .RelPermalink -}}
+<li class="mh-pub">
+  <a class="mh-pub-thumb" href="{{ $url }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }} tabindex="-1" aria-hidden="true">{{ partial "thumb.html" (dict "page" . "size" "480x") }}</a>
+  <div>
+    <h3><a href="{{ $url }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}>{{ .Title }}{{ if $ext }} <span class="mh-ext" aria-hidden="true">&#8599;&#xFE0E;</span>{{ end }}</a></h3>
+    <p class="mh-authors">{{ partial "authors.html" . }}</p>
+    <p class="mh-venue"><em>{{ .Params.venue }}</em>, {{ .Date.Format "2006" }}</p>
+    {{ partial "page-links.html" . }}
+  </div>
+</li>
