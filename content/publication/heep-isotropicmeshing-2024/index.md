@@ -45,7 +45,7 @@ We introduce an adaptive screen-space meshing approach to reduce complexity befo
 By focusing on fine details and removing redundant information, we can avoid the quadratic growth of variables with increasing geometric resolution in pixel-based methods. 
 
 ## Overview
-{{< youtube 6m2SKqb1M5M >}}
+{{< youtube-on-click id="6m2SKqb1M5M" title="An Adaptive Screen-Space Meshing Approach for Normal Integration" >}}
 
 To create a feature-adaptive mesh before the actual surface integration, we must reliably predict detailed surface areas and adjust the density of the triangle mesh accordingly. We extract the surface curvature from the normal maps and use it to calculate an optimal edge length to keep the expected deviation between the triangle mesh and the underlying smooth surface below a user defined threshold.
 

@@ -24,4 +24,4 @@ tags:
   - Shadow Segmentation
 ---
 
-{{< youtube XYmJOfnWTHg >}}
+{{< youtube-on-click id="XYmJOfnWTHg" title="ShadowPatch paper trailer" >}}

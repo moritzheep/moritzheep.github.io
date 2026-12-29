@@ -22,6 +22,7 @@ Every push to `main` is built and published by GitHub Actions
 | CV page and PDF | `content/cv.md`, `static/uploads/cv_moritz_heep.pdf` |
 | Papers | `content/publication/<paper>/` with `index.md`, `cite.bib` and `featured.jpg` (3:2) |
 | News | `content/event/` |
+| Videos | `{{< youtube-on-click id="..." title="..." >}}`; the thumbnail is fetched at build time, `video.jpg` next to the page is the fallback |
 | Co-authors | `data/authors/` |
 | Name, job title and social links | `config/_default/languages.en.toml` |
 | Styling | `assets/css/custom.css`, `assets/css/schemes/emerald.css` |

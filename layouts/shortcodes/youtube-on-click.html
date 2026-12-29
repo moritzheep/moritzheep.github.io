@@ -1,0 +1,28 @@
+{{- /* {{< youtube-on-click id="..." title="..." >}}
+       Shows the video's thumbnail; visitors only contact YouTube after a click.
+       The thumbnail is downloaded while the site is built and published with it.
+       If that fails, `video.jpg` in the page's folder is used (or the file given
+       as `image`), and without one a plain tile. */ -}}
+{{- $id := .Get "id" -}}
+{{- if not $id }}{{ errorf "%s: id is missing" .Position }}{{ end -}}
+{{- $title := .Get "title" | default .Page.Title -}}
+{{- $img := "" -}}
+{{- /* maxresdefault does not exist for every video */ -}}
+{{- range slice "maxresdefault" "hqdefault" -}}
+  {{- if not $img -}}
+    {{- with try (resources.GetRemote (printf "https://i.ytimg.com/vi/%s/%s.jpg" $id .) (dict "timeout" "10s")) -}}
+      {{- if not .Err }}{{ with .Value }}{{ $img = resources.Copy (printf "videos/%s.jpg" $id) . }}{{ end }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $img -}}
+  {{- $img = .Page.Resources.Get (.Get "image" | default "video.jpg") -}}
+  {{- warnf "%s: could not download the thumbnail of YouTube video %q, using %s" .Position $id (cond (ne $img nil) "the saved image" "a plain tile") -}}
+{{- end -}}
+<figure class="mh-video not-prose">
+  <a class="mh-video-frame" href="https://www.youtube.com/watch?v={{ $id }}" target="_blank" rel="noopener" data-youtube="{{ $id }}" data-title="{{ $title }}" aria-label="Play video: {{ $title }}">
+    {{ with $img }}{{ with .Process "webp" }}<img class="nozoom" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">{{ end }}{{ end }}
+    <span class="mh-video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+  </a>
+  <figcaption>Clicking loads the video from YouTube (Google).</figcaption>
+</figure>
