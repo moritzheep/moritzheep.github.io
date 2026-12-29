@@ -19,11 +19,11 @@
   weight = 40
 
 [[footer]]
-  name = "Imprint"
+  name = "Imprint/Impressum"
   pageRef = "imprint"
   weight = 10
 
 [[footer]]
-  name = "Privacy"
+  name = "Privacy/Datenschutzerklärung"
   pageRef = "privacy"
   weight = 20
