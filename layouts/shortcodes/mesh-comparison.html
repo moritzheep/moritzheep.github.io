@@ -1,11 +1,16 @@
-{{- /* {{< mesh-comparison modelA="a.glb" modelB="b.glb" titleA="" titleB="" height="800px" caption="" >}} */ -}}
+{{- /* {{< mesh-comparison modelA="a.glb" modelB="b.glb" titleA="" titleB="" height="800px" caption="" >}}
+       Shows a preview image; the 3D viewer is only loaded from Google after a
+       click. The preview is the page's `featured` image, or the file given as
+       `image`. It should show both models side by side. */ -}}
 {{- $a := .Page.Resources.Get (.Get "modelA") -}}
 {{- if not $a }}{{ errorf "%s: modelA not found" .Position }}{{ end -}}
 {{- $b := .Page.Resources.Get (.Get "modelB") -}}
 {{- if not $b }}{{ errorf "%s: modelB not found" .Position }}{{ end -}}
+{{- $preview := .Page.Resources.GetMatch (.Get "image" | default "featured.*") -}}
 {{- $viewer := `<model-viewer src="%s" alt="%s" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="2" exposure="1" environment-image="neutral"></model-viewer>` -}}
 {{- partial "comparison.html" (dict
   "a" (printf $viewer $a.RelPermalink (.Get "titleA") | safeHTML)
   "b" (printf $viewer $b.RelPermalink (.Get "titleB") | safeHTML)
   "style" (printf "height: min(%s, 80vh)" (.Get "height" | default "400px"))
-  "titleA" (.Get "titleA") "titleB" (.Get "titleB") "caption" (.Get "caption")) -}}
+  "titleA" (.Get "titleA") "titleB" (.Get "titleB") "caption" (.Get "caption")
+  "preview" $preview "viewer" "https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js") -}}

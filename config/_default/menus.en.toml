@@ -22,3 +22,13 @@
   name = "Contact"
   url = "/#contact"
   weight = 50
+
+[[footer]]
+  name = "Imprint"
+  pageRef = "imprint"
+  weight = 10
+
+[[footer]]
+  name = "Privacy"
+  pageRef = "privacy"
+  weight = 20

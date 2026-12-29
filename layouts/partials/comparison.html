@@ -1,5 +1,6 @@
 {{- /* Slider frame shared by both comparison shortcodes. Takes a dict with
-"a", "b" (HTML of both sides), "titleA", "titleB", "caption", "style". */ -}}
+"a", "b" (HTML of both sides), "titleA", "titleB", "caption", "style", and for 3D models "viewer" (script to load
+after a click) and "preview" (image shown until then). */ -}}
 <figure class="mh-compare not-prose">
   <div class="mh-compare-frame"{{ with .style }} style="{{ . | safeCSS }}"{{ end }}>
     <div class="mh-compare-a">{{ .a }}</div>
@@ -8,6 +9,15 @@
     <span class="mh-compare-label">{{ .titleB }}</span>
     <input type="range" min="0" max="100" step="0.5" value="50" aria-label="Compare {{ .titleA }} and {{ .titleB }}">
     <span class="mh-compare-handle" aria-hidden="true"></span>
+    {{ with .viewer }}
+      <button type="button" class="mh-compare-load" data-viewer="{{ . }}">
+        {{ with $.preview }}{{ with .Process "resize 1000x webp" }}<img class="nozoom" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">{{ end }}{{ end }}
+        <span class="mh-compare-label">{{ $.titleA }}</span>
+        <span class="mh-compare-label">{{ $.titleB }}</span>
+        <span class="mh-compare-load-text" aria-live="polite">Load 3D viewer</span>
+      </button>
+    {{ end }}
   </div>
   {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+  {{ if .viewer }}<p class="mh-consent">Clicking loads the 3D viewer from Google. <a href="{{ relref site.Home "privacy" }}">Privacy policy</a></p>{{ end }}
 </figure>

@@ -17,4 +17,31 @@ document.querySelectorAll(".mh-compare-frame").forEach((frame) => {
       target.jumpCameraToGoal();
     });
   });
+
+  // The 3D viewer comes from Google, so it is only loaded after a click. The
+  // preview stays until both models are ready.
+  const load = frame.querySelector("[data-viewer]");
+  load?.addEventListener("click", () => {
+    const text = load.querySelector(".mh-compare-load-text");
+    load.disabled = true;
+    text.textContent = "Loading …";
+    const fail = () => {
+      load.disabled = false;
+      text.textContent = "Could not load the 3D viewer. Try again";
+    };
+    let waiting = viewers.length;
+    viewers.forEach((viewer) => {
+      viewer.addEventListener("load", () => {
+        if (--waiting) return;
+        load.remove();
+        slider.focus({ preventScroll: true });
+      }, { once: true });
+      viewer.addEventListener("error", fail, { once: true });
+    });
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = load.dataset.viewer;
+    script.addEventListener("error", fail);
+    document.head.append(script);
+  });
 });

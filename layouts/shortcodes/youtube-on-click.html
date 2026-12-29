@@ -24,5 +24,5 @@
     {{ with $img }}{{ with .Process "webp" }}<img class="nozoom" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">{{ end }}{{ end }}
     <span class="mh-video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
   </a>
-  <figcaption>Clicking loads the video from YouTube (Google).</figcaption>
+  <figcaption class="mh-consent">Clicking loads the video from YouTube (Google). <a href="{{ relref site.Home "privacy" }}">Privacy policy</a></figcaption>
 </figure>

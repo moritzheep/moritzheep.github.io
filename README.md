@@ -23,6 +23,8 @@ Every push to `main` is built and published by GitHub Actions
 | Papers | `content/publication/<paper>/` with `index.md`, `cite.bib` and `featured.jpg` (3:2) |
 | News | `content/event/` |
 | Videos | `{{< youtube-on-click id="..." title="..." >}}`; the thumbnail is fetched at build time, `video.jpg` next to the page is the fallback |
+| 3D sliders | `{{< mesh-comparison ... >}}`; shows the `featured` image until a click loads the viewer from Google |
+| Imprint and privacy policy | `content/imprint.md`, `content/privacy.md` (update the latter when adding outside services) |
 | Co-authors | `data/authors/` |
 | Name, job title and social links | `config/_default/languages.en.toml` |
 | Styling | `assets/css/custom.css`, `assets/css/schemes/emerald.css` |

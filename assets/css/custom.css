@@ -74,6 +74,12 @@ html { overflow-x: clip; }
 .mh-compare-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 3px rgb(0 0 0 / .4); pointer-events: none; }
 .mh-compare-handle::after { content: "↔"; position: absolute; top: calc(50% - 16px); left: -14.5px; width: 32px; height: 32px; border-radius: 50%; line-height: 32px; text-align: center; font-size: 1rem; color: #333; background: #fff; box-shadow: 0 0 3px rgb(0 0 0 / .4); }
 .mh-compare input:focus-visible + .mh-compare-handle::after { outline: 3px solid rgb(var(--color-primary-500)); }
+.mh-compare-load { position: absolute; z-index: 3; inset: 0; width: 100%; background: #fff; cursor: pointer; }
+.mh-compare .mh-compare-load img { object-fit: contain; }
+.mh-compare-load-text { position: absolute; left: 50%; bottom: 1.25rem; translate: -50% 0; width: max-content; max-width: 90%; padding: .5rem 1.1rem; border-radius: 2rem; font-weight: 600; color: #fff; background: rgb(var(--color-primary-700)); transition: transform .15s; }
+.mh-compare-load:hover:enabled .mh-compare-load-text { transform: scale(1.05); }
+.mh-compare-load:disabled { cursor: progress; }
+.mh-compare-load:focus-visible { outline: 3px solid rgb(var(--color-primary-500)); outline-offset: -3px; }
 .mh-compare figcaption { margin-top: .6rem; font-size: .9rem; line-height: 1.5; color: var(--mh-muted); }
 
 /* YouTube videos that load after a click (youtube-on-click shortcode) */
@@ -84,7 +90,8 @@ html { overflow-x: clip; }
 .mh-video-play svg { width: 55%; fill: currentColor; }
 .mh-video-frame:hover .mh-video-play { transform: scale(1.1); }
 .mh-video-frame:focus-visible { outline: 3px solid rgb(var(--color-primary-500)); outline-offset: 2px; }
-.mh-video figcaption { margin-top: .6rem; font-size: .9rem; color: var(--mh-muted); }
+.mh-consent { margin-top: .6rem; font-size: .9rem; color: var(--mh-muted); }
+.mh-consent a { text-decoration: underline; }
 
 /* Logos are PNGs and shown whole; photos are JPEGs and may be cropped */
 .thumbnail_card:has(img[src$=".png"]) { background: #fff; }
