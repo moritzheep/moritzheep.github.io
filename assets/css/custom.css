@@ -19,9 +19,6 @@ html { overflow-x: clip; }
 /* Homepage sections */
 .mh-section { margin-top: 4.5rem; scroll-margin-top: 6rem; }
 .mh-section > h2 { font-size: 1.75rem; line-height: 1.2; font-weight: 800; margin-bottom: 1.5rem; }
-.mh-section address { font-style: normal; font-size: 1rem; color: var(--mh-muted); }
-#contact { margin-top: 3.5rem; }
-#contact h2 { font-size: 1.15rem; margin-bottom: .4rem; }
 .mh-more { margin-top: 1.25rem; font-size: 1rem; }
 .mh-more a, .mh-authors a:hover { color: var(--mh-accent); }
 .mh-more a:hover, .mh-authors a:hover { text-decoration: underline; }

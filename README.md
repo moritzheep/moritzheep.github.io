@@ -18,7 +18,7 @@ Every push to `main` is built and published by GitHub Actions
 
 | What | Where |
 |---|---|
-| Bio, interests and contact | `content/_index.md` |
+| Bio and interests | `content/_index.md` |
 | CV page and PDF | `content/cv.md`, `static/uploads/cv_moritz_heep.pdf` |
 | Papers | `content/publication/<paper>/` with `index.md`, `cite.bib` and `featured.jpg` (3:2) |
 | News | `content/event/` |

@@ -18,11 +18,6 @@
   pageRef = "project"
   weight = 40
 
-[[main]]
-  name = "Contact"
-  url = "/#contact"
-  weight = 50
-
 [[footer]]
   name = "Imprint"
   pageRef = "imprint"

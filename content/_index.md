@@ -1,13 +1,6 @@
 ---
 title: ""
 aliases: ["/author/moritz-heep/"]
-
-contact:
-  - Moritz Heep
-  - University of Bonn
-  - Institut für Informatik
-  - Friedrich-Hirzebruch-Allee 5
-  - 53115 Bonn
 ---
 
 I am a postdoctoral researcher in the Learning and Optimisation for Visual Computing group at the University of Bonn. My research focuses on the intersection of 3D Reconstruction and Geometry Processing. Much of my recent work is on general-purpose tools, from fast normal integration to image matching. I also enjoy the applied side: I have developed complete reconstruction methods and helped build a multi-view photometric stereo setup.
