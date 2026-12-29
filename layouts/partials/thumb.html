@@ -1,0 +1,11 @@
+{{- /* Preview image. Takes a dict with "page" and "size" (Hugo resize spec). */ -}}
+{{- $page := .page -}}
+{{- $size := .size -}}
+{{- with $page.Resources.GetMatch "featured.*" -}}
+  {{- $img := . -}}
+  {{- if gt .Width (int (strings.TrimSuffix "x" $size)) -}}{{- $img = .Resize (printf "%s webp" $size) -}}{{- end -}}
+  <img class="nozoom" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy"
+    {{- with $page.Params.imagePositionFeature }} style="object-position: {{ . | safeCSS }}"{{ end }}>
+{{- else -}}
+  <span class="mh-thumb-empty">{{ $page.Params.venueShort }}</span>
+{{- end -}}

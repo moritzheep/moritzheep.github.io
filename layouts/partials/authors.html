@@ -1,0 +1,11 @@
+{{- /* Comma-separated author names from `authors` (keys into data/authors/). */ -}}
+{{- range $i, $key := .Params.authors -}}
+  {{- if $i }}, {{ end -}}
+  {{- with index hugo.Data.authors $key -}}
+    {{- if .self -}}<strong>{{ .name }}</strong>
+    {{- else if .url -}}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+    {{- else -}}{{ .name }}{{- end -}}
+  {{- else -}}
+    {{- errorf "%s: author %q is missing in data/authors/" $.File.Path $key -}}
+  {{- end -}}
+{{- end -}}

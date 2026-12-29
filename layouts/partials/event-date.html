@@ -1,0 +1,3 @@
+{{- $f := site.Params.dateFormat -}}
+{{- .Date.Format $f -}}
+{{- with .Params.dateEnd }} – {{ (time.AsTime .).Format $f }}{{ end -}}

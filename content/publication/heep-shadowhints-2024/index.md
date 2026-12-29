@@ -1,35 +1,28 @@
 ---
-title: "Image Segmentation from Shadow-Hints using Minimum Spanning Trees"
+title: Image Segmentation from Shadow-Hints using Minimum Spanning Trees
+date: 2024-07-25
+publishDate: 2024-07-25
 authors:
-- admin
-- eduardzell
-date: '2024-07-25'
-publishDate: '2024-07-25'
-publication_types:
-- book
-publication: '*Association for Computing Machinery*'
-doi: 10.1145/3641234.3671025
-abstract: "We propose a novel image segmentation method from shadow masks. These shadow masks are used to detect outline points which are Delaunay triangulated. Our algorithm operates on these triangulations to close incomplete contours and create an image segmentation."
-
-url_pdf: 'https://dl.acm.org/doi/pdf/10.1145/3641234.3671025'
-url_preprint: 'https://arxiv.org/pdf/2411.06530'
-url_code: ''
-url_dataset: ''
-url_poster: 'https://dl.acm.org/doi/suppl/10.1145/3641234.3671025/suppl_file/SIGGRAPH24_Poster.pdf'
-url_project: ''
-url_slides: ''
-url_source: ''
-url_video: ''
-
-image:
-  caption: ''
-  focal_point: Right
-  preview_only: false
-
+  - moritzheep
+  - eduardzell
+venue: ACM SIGGRAPH 2024 Posters
+venueShort: SIGGRAPH 2024 Posters
+abstract: We propose a novel image segmentation method from shadow masks. These shadow masks are used to detect outline points which are Delaunay triangulated. Our algorithm operates on these triangulations to close incomplete contours and create an image segmentation.
+links:
+  - name: Preprint
+    icon: file-lines
+    url: https://arxiv.org/pdf/2411.06530
+  - name: PDF
+    icon: file-lines
+    url: https://dl.acm.org/doi/pdf/10.1145/3641234.3671025
+  - name: Poster
+    icon: image
+    url: https://dl.acm.org/doi/suppl/10.1145/3641234.3671025/suppl_file/SIGGRAPH24_Poster.pdf
+  - name: DOI
+    icon: link
+    url: https://doi.org/10.1145/3641234.3671025
 tags:
-- "Shadow Segmentation"
-
-# sections: [Overview, Results]
+  - Shadow Segmentation
 ---
 
 ## Overview

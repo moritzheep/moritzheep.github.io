@@ -1,0 +1,13 @@
+{{- /* Slider frame shared by both comparison shortcodes. Takes a dict with
+"a", "b" (HTML of both sides), "titleA", "titleB", "caption", "style". */ -}}
+<figure class="mh-compare not-prose">
+  <div class="mh-compare-frame"{{ with .style }} style="{{ . | safeCSS }}"{{ end }}>
+    <div class="mh-compare-a">{{ .a }}</div>
+    <div class="mh-compare-b">{{ .b }}</div>
+    <span class="mh-compare-label">{{ .titleA }}</span>
+    <span class="mh-compare-label">{{ .titleB }}</span>
+    <input type="range" min="0" max="100" step="0.5" value="50" aria-label="Compare {{ .titleA }} and {{ .titleB }}">
+    <span class="mh-compare-handle" aria-hidden="true"></span>
+  </div>
+  {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

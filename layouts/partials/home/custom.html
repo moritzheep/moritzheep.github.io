@@ -1,0 +1,41 @@
+{{- /* Stock Blowfish "background" layout, followed by our own sections */ -}}
+{{- partial "home/background.html" . -}}
+
+<section class="mh-section" id="news">
+  <h2>News</h2>
+  {{- with site.GetPage "/event" -}}
+    {{- $items := first site.Params.homepage.newsItems .RegularPages.ByDate.Reverse -}}
+    <ul class="mh-news">
+      {{ range $items }}
+        <li>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+          <div><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if ne .Title .Summary }}<p>{{ .Summary | plainify }}</p>{{ end }}</div>
+        </li>
+      {{ end }}
+    </ul>
+    <p class="mh-more"><a href="{{ .RelPermalink }}">All news →</a></p>
+  {{- end }}
+</section>
+
+<section class="mh-section" id="papers">
+  <h2>Publications</h2>
+  <ul class="mh-pubs">
+    {{- with site.GetPage "/publication" -}}
+      {{- range .RegularPages.ByDate.Reverse }}{{ partial "publication-item.html" . }}{{ end -}}
+    {{- end -}}
+  </ul>
+</section>
+
+<section class="mh-section" id="projects">
+  <h2>Projects</h2>
+  <div class="mh-cards">
+    {{- with site.GetPage "/project" -}}
+      {{- range .RegularPages.ByDate.Reverse }}{{ partial "article-link/card.html" . }}{{ end -}}
+    {{- end -}}
+  </div>
+</section>
+
+<section class="mh-section" id="contact">
+  <h2>Contact</h2>
+  <address>{{ delimit .Params.contact " · " }}</address>
+</section>
